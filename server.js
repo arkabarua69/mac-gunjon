@@ -62,10 +62,10 @@ app.use('/api', (req, res) => res.status(404).json({ ok: false, error: 'not foun
 
 /* ── Clean URL routes (same map as the old vercel.json rewrites) ── */
 const PAGES = {
-  '/': 'about.html',
+  '/': 'index.html',
   '/about': 'about.html',
   '/index': 'index.html',
-  '/deploy': 'index.html',
+  '/deploy': 'about.html',
   '/market': 'market.html',
   '/product': 'product-detail.html',
   '/cart': 'cart.html',

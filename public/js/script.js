@@ -537,6 +537,7 @@ window.bindImageUpload = function (fileId, targetId, maxDim, quality) {
     if (typeof loadInvoiceCfgForm    === 'function') loadInvoiceCfgForm();
     if (typeof loadMarketCfgForm     === 'function') loadMarketCfgForm();
     if (typeof loadSeoSettingsForm   === 'function') loadSeoSettingsForm();
+    if (typeof window.syncBadges === 'function') window.syncBadges();
   }
 
   function _showSecurityBanner() {

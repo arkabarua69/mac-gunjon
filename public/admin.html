@@ -19,6 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/admin.css?v=4">
 </head>
 <body class="adm-body-bg">
 
@@ -64,9 +65,18 @@
       </div>
 
       <nav class="adm-nav">
+        <span class="adm-nav-group-label">Workspace</span>
+
+        <button class="adm-nav-btn active" id="nav-overview" onclick="switchSection('overview',this)">
+          <span class="adm-nav-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>
+          </span>
+          Overview
+        </button>
+
         <span class="adm-nav-group-label">Manage</span>
 
-        <button class="adm-nav-btn active" onclick="switchSection('projects',this)">
+        <button class="adm-nav-btn" id="nav-projects" onclick="switchSection('projects',this)">
           <span class="adm-nav-icon">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="6" height="6" rx="1"/><rect x="16" y="3" width="6" height="6" rx="1"/><rect x="2" y="15" width="6" height="6" rx="1"/><rect x="16" y="15" width="6" height="6" rx="1"/></svg>
           </span>
@@ -89,7 +99,7 @@
           Payment Methods
         </button>
 
-        <button class="adm-nav-btn" onclick="switchSection('marketplace',this)">
+        <button class="adm-nav-btn" id="nav-marketplace" onclick="switchSection('marketplace',this)">
           <span class="adm-nav-icon">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
           </span>
@@ -97,7 +107,7 @@
           <span class="adm-nav-count" id="sbMkCount">0</span>
         </button>
 
-        <button class="adm-nav-btn" onclick="switchSection('orders',this)">
+        <button class="adm-nav-btn" id="nav-orders" onclick="switchSection('orders',this)">
           <span class="adm-nav-icon">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
           </span>
@@ -107,7 +117,7 @@
 
         <span class="adm-nav-group-label" style="margin-top:8px;">Settings</span>
 
-        <button class="adm-nav-btn" onclick="switchSection('site',this)">
+        <button class="adm-nav-btn" id="nav-site" onclick="switchSection('site',this)">
           <span class="adm-nav-icon">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
           </span>
@@ -118,14 +128,14 @@
           <span class="adm-nav-icon">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
           </span>
-          Homepage
+          About Page
         </button>
 
         <button class="adm-nav-btn" onclick="switchSection('aboutcfg',this)">
           <span class="adm-nav-icon">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           </span>
-          About Page
+          Homepage
         </button>
 
         <button class="adm-nav-btn" onclick="switchSection('invoicecfg',this)">
@@ -213,8 +223,115 @@
     <!-- --- Main --- -->
     <main class="adm-main">
 
+      <!-- -- OVERVIEW -- -->
+      <div class="adm-section active" id="section-overview">
+        <div class="adm-page-header adm-overview-header">
+          <div>
+            <div class="adm-eyebrow"><span class="adm-live-dot"></span> Admin workspace</div>
+            <h1 class="adm-page-title">Welcome back.</h1>
+            <p class="adm-page-sub">A clear view of your site content and the tools you use every day.</p>
+          </div>
+          <a class="adm-preview-link" href="/" target="_blank" rel="noopener noreferrer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>
+            View website
+          </a>
+        </div>
+
+        <div class="adm-overview-hero">
+          <div class="adm-overview-hero-copy">
+            <span class="adm-overview-label">Your control center</span>
+            <h2>Everything important, in one place.</h2>
+            <p>Keep your portfolio fresh, manage digital products, and stay on top of customer orders.</p>
+            <button class="adm-overview-primary" onclick="switchSection('projects',document.getElementById('nav-projects'))">
+              Manage projects
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+          <div class="adm-overview-art" aria-hidden="true">
+            <span class="adm-orbit adm-orbit-one"></span>
+            <span class="adm-orbit adm-orbit-two"></span>
+            <span class="adm-orbit adm-orbit-three"></span>
+            <span class="adm-orbit-core">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v5c0 5 3.4 8 8 9 4.6-1 8-4 8-9V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="adm-overview-stats">
+          <article class="adm-overview-stat">
+            <span class="adm-overview-stat-icon adm-overview-stat-icon--green">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            </span>
+            <span class="adm-overview-stat-label">Projects</span>
+            <strong id="admOverviewProjects">0</strong>
+            <span class="adm-overview-stat-note">Portfolio entries</span>
+          </article>
+          <article class="adm-overview-stat">
+            <span class="adm-overview-stat-icon adm-overview-stat-icon--blue">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </span>
+            <span class="adm-overview-stat-label">Products</span>
+            <strong id="admOverviewProducts">0</strong>
+            <span class="adm-overview-stat-note">In your marketplace</span>
+          </article>
+          <article class="adm-overview-stat">
+            <span class="adm-overview-stat-icon adm-overview-stat-icon--amber">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m20.6 13.4-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7" cy="7" r="1"/></svg>
+            </span>
+            <span class="adm-overview-stat-label">Categories</span>
+            <strong id="admOverviewCategories">0</strong>
+            <span class="adm-overview-stat-note">Project categories</span>
+          </article>
+          <article class="adm-overview-stat">
+            <span class="adm-overview-stat-icon adm-overview-stat-icon--violet">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+            </span>
+            <span class="adm-overview-stat-label">Orders</span>
+            <strong id="admOverviewOrders">0</strong>
+            <span class="adm-overview-stat-note">Marketplace orders</span>
+          </article>
+        </div>
+
+        <div class="adm-card adm-quick-card">
+          <div class="adm-card-head">
+            <div class="adm-card-head-left">
+              <div class="adm-card-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M3 12h18"/></svg>
+              </div>
+              <div>
+                <div class="adm-card-title">Quick access</div>
+                <div class="adm-card-sub">Jump straight to the tools you need.</div>
+              </div>
+            </div>
+          </div>
+          <div class="adm-quick-links">
+            <button class="adm-quick-link" onclick="switchSection('marketplace',document.getElementById('nav-marketplace'))">
+              <span class="adm-quick-link-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/></svg>
+              </span>
+              <span><strong>Marketplace</strong><small>Manage products and listings</small></span>
+              <svg class="adm-quick-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <button class="adm-quick-link" onclick="switchSection('orders',document.getElementById('nav-orders'))">
+              <span class="adm-quick-link-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>
+              </span>
+              <span><strong>Orders</strong><small>Review payments and status</small></span>
+              <svg class="adm-quick-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <button class="adm-quick-link" onclick="switchSection('site',document.getElementById('nav-site'))">
+              <span class="adm-quick-link-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.6 2.8-.2-.1a1.7 1.7 0 0 0-1.8 0l-.2.1h-3.2l-.1-.2a1.7 1.7 0 0 0-1.5-1l-.2-.1-1.6-2.8.1-.2a1.7 1.7 0 0 0 0-1.7l-.1-.2 1.6-2.8.2.1a1.7 1.7 0 0 0 1.8 0l.2-.1h3.2l.1.2a1.7 1.7 0 0 0 1.5 1l.2.1z"/></svg>
+              </span>
+              <span><strong>Site identity</strong><small>Update your public details</small></span>
+              <svg class="adm-quick-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
       <!-- -- PROJECTS -- -->
-      <div class="adm-section active" id="section-projects">
+      <div class="adm-section" id="section-projects">
 
         <div class="adm-page-header">
           <div>
@@ -1047,6 +1164,28 @@
   <script src="js/script.js?v=18"></script>
   <script src="js/market.js?v=23"></script>
   <script>
+    function readAdminCount(key) {
+      try {
+        const value = JSON.parse(localStorage.getItem(key) || '[]');
+        return Array.isArray(value) ? value.length : 0;
+      } catch {
+        return 0;
+      }
+    }
+    window.refreshAdminOverview = function () {
+      const counts = {
+        admOverviewProjects: readAdminCount('mgj_projects'),
+        admOverviewProducts: readAdminCount('mgj_mk_products'),
+        admOverviewCategories: readAdminCount('mgj_categories'),
+        admOverviewOrders: window.mkOrderState && Array.isArray(window.mkOrderState.all)
+          ? window.mkOrderState.all.length
+          : readAdminCount('mgj_mk_orders')
+      };
+      Object.keys(counts).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = counts[id];
+      });
+    };
     function switchSection(id, el) {
       document.querySelectorAll('.adm-section').forEach(s => s.classList.remove('active'));
       document.querySelectorAll('.adm-nav-btn').forEach(b => b.classList.remove('active'));
@@ -1074,6 +1213,7 @@
       else { try { orderCount = JSON.parse(localStorage.getItem('mgj_mk_orders') || '[]').length; } catch (e) {} }
       const sbOrd = document.getElementById('sbOrderCount');
       if (sbOrd) sbOrd.textContent = orderCount;
+      if (typeof window.refreshAdminOverview === 'function') window.refreshAdminOverview();
     }
     /* -- Rich text editor -- */
     function richCmd(cmd) {
