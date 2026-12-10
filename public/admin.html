@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Mac GunJon</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mac GunJon">
+  <meta property="og:url" content="https://macgunjon.vercel.app/admin">
+  <meta property="og:title" content="Mac GunJon — Software Developer & Automation Specialist">
+  <meta property="og:description" content="Software developer and automation specialist based in Rangamati, Bangladesh. n8n workflows, websites, bots, AI integration, hosting and deployment.">
+  <meta property="og:image" content="https://macgunjon.vercel.app/api/og-image">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mac GunJon — Software Developer & Automation Specialist">
+  <meta name="twitter:description" content="Software developer and automation specialist based in Rangamati, Bangladesh. n8n workflows, websites, bots, AI integration, hosting and deployment.">
+  <meta name="twitter:image" content="https://macgunjon.vercel.app/api/og-image">
+
+  <link rel="icon" type="image/png" href="https://i.ibb.co.com/Q3DKpxYh/mac-gunjon-logo-jpg.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=8">
+</head>
+<body class="adm-body-bg">
+
+  <!-- --------------------------
+       LOGIN GATE
+  -------------------------- -->
+  <div class="adm-login-wrap" id="adminLogin">
+    <div class="adm-login-card">
+      <img src="https://i.ibb.co.com/Q3DKpxYh/mac-gunjon-logo-jpg.png" alt="Logo" class="adm-login-logo">
+      <h1 class="adm-login-h1">Mac GunJon</h1>
+      <p class="adm-login-sub">Sign in to your admin panel</p>
+      <div class="form-group" style="margin-top:28px;text-align:left;">
+        <label for="adminPass">Password</label>
+        <input type="password" id="adminPass" placeholder="Enter password" autocomplete="current-password">
+      </div>
+      <button class="submit-btn" onclick="adminLogin()" style="margin-top:6px;width:100%;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        Sign in
+      </button>
+      <p id="loginError" class="adm-login-error">Wrong password. Try again.</p>
+    </div>
+  </div>
+
+  <!-- --------------------------
+       ADMIN SHELL
+  -------------------------- -->
+  <div class="adm-shell" id="adminPanel" style="display:none;">
+
+    <!-- --- Sidebar --- -->
+    <aside class="adm-sidebar">
+
+      <div class="adm-sb-brand">
+        <img src="https://i.ibb.co.com/Q3DKpxYh/mac-gunjon-logo-jpg.png" alt="Logo" class="adm-sb-logo">
+        <div>
+          <div class="adm-sb-name">Mac GunJon</div>
+          <div class="adm-sb-role">Admin Panel</div>
+        </div>
+        <button class="adm-sb-toggle" id="admNavToggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span class="adm-sb-toggle-bar"></span>
+          <span class="adm-sb-toggle-bar"></span>
+          <span class="adm-sb-toggle-bar"></span>
+        </button>
+      </div>
+
+      <nav class="adm-nav">
+        <span class="adm-nav-group-label">Manage</span>
+
+        <button class="adm-nav-btn active" onclick="switchSection('projects',this)">
+          <span class="adm-nav-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="6" height="6" rx="1"/><rect x="16" y="3" width="6" height="6" rx="1"/><rect x="2" y="15" width="6" height="6" rx="1"/><rect x="16" y="15" width="6" height="6" rx="1"/></svg>
+          </span>
+          Projects
+          <span class="adm-nav-count" id="sbProjCount">0</span>
+        </button>
+
+        <button class="adm-nav-btn" onclick="switchSection('categories',this)">
+          <span class="adm-nav-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          </span>
+          Categories
+          <span class="adm-nav-count" id="sbCatCount">0</span>
+        </button>
+
+        <button class="adm-nav-btn" onclick="switchSection('payments',this)">
+          <span class="adm-nav-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          </span>
+          Payment Methods
+        </button>
+
+        <button class="adm-nav-btn" onclick="switchSection('marketplace',this)">
+          <span class="adm-nav-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          </span>
+          Marketplace
+          <span class="adm-nav-count" id="sbMkCount">0</span>
+        </button>
+
+        <button class="adm-nav-btn" onclick="switchSection('orders',this)">
+          <span class="adm-nav-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          </span>
+          Orders
+          <span class="adm-nav-count" id="sbOrderCount">0</span>
+        </button>
+
+        <span class="adm-nav-group-label" style="margin-top:8px;">Settings</span>
+
+        <button class="adm-nav-btn" onclick="switchSection('site',this)">
+          <span class="adm-nav-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+          </span>
+          Site Identity
+        </button>
+
+        <button class="adm-nav-btn" onclick="switchSection('homepage',this)">
+          <span class="adm-nav-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </span>
+          Homepage
+        </button>
+
+        <button class="adm-nav-btn" onclick="switchSection('aboutcfg',this)">
+          <span class="adm-nav-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </span>
+          About Page
+        </button>
+
+        <button class="adm-nav-btn" onclick="switchSection('invoicecfg',this)">
+          <span class="adm-nav-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </span>
+          Invoice Config
+        </button>
+
+        <button class="adm-nav-btn" onclick="switchSection('marketcfg',this)">
+          <span class="adm-nav-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          </span>
+          Market Settings
+        </button>
+
+        <button class="adm-nav-btn" onclick="switchSection('seo',this)">
+          <span class="adm-nav-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </span>
+          SEO
+        </button>
+
+        <button class="adm-nav-btn" onclick="switchSection('security',this)">
+          <span class="adm-nav-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </span>
+          Security
+        </button>
+
+        <span class="adm-nav-group-label" style="margin-top:8px;">Developer</span>
+
+        <button class="adm-nav-btn" onclick="switchSection('data',this)">
+          <span class="adm-nav-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          </span>
+          Data
+        </button>
+
+        <span class="adm-nav-group-label" style="margin-top:8px;">Site Links</span>
+
+        <a class="adm-nav-btn" href="/" target="_blank">
+          <span class="adm-nav-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </span>
+          Home
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="margin-left:auto;opacity:.4"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+
+        <a class="adm-nav-btn" href="projects" target="_blank">
+          <span class="adm-nav-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </span>
+          Projects Page
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="margin-left:auto;opacity:.4"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+
+        <a class="adm-nav-btn" href="market" target="_blank">
+          <span class="adm-nav-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          </span>
+          Marketplace
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="margin-left:auto;opacity:.4"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+
+        <a class="adm-nav-btn" href="invoice" target="_blank">
+          <span class="adm-nav-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </span>
+          Invoice
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="margin-left:auto;opacity:.4"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </nav>
+
+      <div class="adm-sb-footer">
+        <button class="adm-sb-logout" onclick="adminLogout()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Sign out
+        </button>
+      </div>
+    </aside>
+
+    <div class="adm-nav-backdrop" id="admNavBackdrop"></div>
+
+    <!-- --- Main --- -->
+    <main class="adm-main">
+
+      <!-- -- PROJECTS -- -->
+      <div class="adm-section active" id="section-projects">
+
+        <div class="adm-page-header">
+          <div>
+            <h1 class="adm-page-title">Projects</h1>
+            <p class="adm-page-sub">Manage your portfolio. Changes show instantly on the site.</p>
+          </div>
+          <div class="adm-header-stat">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="6" height="6" rx="1"/><rect x="16" y="3" width="6" height="6" rx="1"/><rect x="2" y="15" width="6" height="6" rx="1"/><rect x="16" y="15" width="6" height="6" rx="1"/></svg>
+            <span id="heroCount">0</span> total
+          </div>
+        </div>
+
+        <!-- Form card -->
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div class="adm-card-head-left">
+              <div class="adm-card-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </div>
+              <div>
+                <div class="adm-card-title" id="formTitle">Add new project</div>
+                <div class="adm-card-sub">Fill in the details and click save</div>
+              </div>
+            </div>
+            <button class="btn-ghost-sm" id="cancelEditBtn" onclick="cancelEdit()" style="display:none;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              Cancel
+            </button>
+          </div>
+          <div class="adm-card-body">
+            <div class="admin-form-grid">
+              <div class="form-group">
+                <label>Title <span class="opt">*</span></label>
+                <input type="text" id="pTitle" placeholder="e.g. Lead Automation Bot">
+              </div>
+              <div class="form-group">
+                <label>Category <span class="opt">*</span></label>
+                <select id="pCategory"></select>
+              </div>
+              <div class="form-group" style="grid-column:1/-1;">
+                <label>Description <span class="opt">*</span></label>
+                <div class="rich-editor-wrap">
+                  <div class="rich-toolbar">
+                    <button type="button" class="rich-btn" onclick="richCmd('bold')" title="Bold"><b>B</b></button>
+                    <button type="button" class="rich-btn" onclick="richCmd('italic')" title="Italic"><i>I</i></button>
+                    <button type="button" class="rich-btn" onclick="richCmd('underline')" title="Underline"><u>U</u></button>
+                    <div class="rich-sep"></div>
+                    <button type="button" class="rich-btn" onclick="richCmd('insertUnorderedList')" title="Bullet list">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                    </button>
+                    <button type="button" class="rich-btn" onclick="richCmd('insertOrderedList')" title="Numbered list">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><path d="M4 6h1v4"/><path d="M4 10h2"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>
+                    </button>
+                    <div class="rich-sep"></div>
+                    <button type="button" class="rich-btn" onclick="richFormatBlock('h3')" title="Heading">H</button>
+                    <button type="button" class="rich-btn" onclick="richFormatBlock('p')" title="Paragraph">¶</button>
+                    <div class="rich-sep"></div>
+                    <button type="button" class="rich-btn rich-btn--danger" onclick="richCmd('removeFormat')" title="Clear format">×</button>
+                  </div>
+                  <div class="rich-editor" id="pDescEditor" contenteditable="true" spellcheck="true"></div>
+                  <textarea id="pDesc" style="display:none;"></textarea>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Tech stack <span class="opt">(comma separated)</span></label>
+                <input type="text" id="pTech" placeholder="n8n, Slack, Python">
+              </div>
+              <div class="form-group">
+                <label>Live URL <span class="opt">(optional)</span></label>
+                <input type="url" id="pUrl" placeholder="https://...">
+              </div>
+              <div class="form-group" style="grid-column:1/-1;">
+                <label>Cover image <span class="opt">(upload from device or paste URL)</span></label>
+                <input type="file" id="pImageFile" accept="image/*" style="margin-bottom:8px;">
+                <input type="url" id="pImage" placeholder="https://i.ibb.co/...">
+                <div class="img-preview-wrap" id="imgPreviewWrap" style="display:none;">
+                  <img id="imgPreview" src="" alt="Preview" class="img-preview">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Status</label>
+                <select id="pStatus">
+                  <option value="completed">Completed</option>
+                  <option value="live">Live</option>
+                  <option value="in-progress">In Progress</option>
+                  <option value="demo">Demo</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Year</label>
+                <input type="number" id="pYear" placeholder="2026" min="2020" max="2035">
+              </div>
+            </div>
+            <div class="adm-form-footer">
+              <button class="submit-btn" id="saveBtn" onclick="saveProject()" style="max-width:160px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Save project
+              </button>
+              <p id="saveMsg" class="adm-save-msg">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Saved!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project list card -->
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div class="adm-card-head-left">
+              <div class="adm-card-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              </div>
+              <div>
+                <div class="adm-card-title">All projects <span class="count-badge" id="projCount">0</span></div>
+                <div class="adm-card-sub">Click edit to modify or delete to remove</div>
+              </div>
+            </div>
+            <button class="btn-danger-sm" onclick="clearAll()" id="clearAllBtn" style="display:none;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+              Delete all
+            </button>
+          </div>
+          <div id="adminProjectList" class="admin-proj-list">
+            <div class="admin-empty">No projects yet. Add one above.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- -- CATEGORIES -- -->
+      <div class="adm-section" id="section-categories">
+        <div class="adm-page-header">
+          <div>
+            <h1 class="adm-page-title">Categories</h1>
+            <p class="adm-page-sub">Create categories for filtering projects on the site.</p>
+          </div>
+        </div>
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div class="adm-card-head-left">
+              <div class="adm-card-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+              </div>
+              <div>
+                <div class="adm-card-title">Categories <span class="count-badge" id="catCount">0</span></div>
+                <div class="adm-card-sub">Add a name and slug — auto-generated from name</div>
+              </div>
+            </div>
+          </div>
+          <div class="adm-card-body">
+            <div class="cat-add-row">
+              <input type="text" id="catNameInput" placeholder="Category name (e.g. Design)" class="cat-name-input" maxlength="32">
+              <input type="text" id="catSlugInput" placeholder="Slug (auto)" class="cat-slug-input" maxlength="24">
+              <button class="btn-add-cat" onclick="addCategory()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add
+              </button>
+            </div>
+            <p id="catError" class="cat-error" style="display:none;"></p>
+            <div class="cat-list" id="catList">
+              <div class="admin-empty">No categories yet.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- -- PAYMENT METHODS -- -->
+      <div class="adm-section" id="section-payments">
+        <div class="adm-page-header">
+          <div>
+            <h1 class="adm-page-title">Payment Methods</h1>
+            <p class="adm-page-sub">These numbers show on the invoice page for customers to pay.</p>
+          </div>
+        </div>
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div class="adm-card-head-left">
+              <div class="adm-card-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+              </div>
+              <div>
+                <div class="adm-card-title">Add Method</div>
+                <div class="adm-card-sub">bKash / Nagad / Rocket / Bank</div>
+              </div>
+            </div>
+          </div>
+          <div class="adm-card-body">
+            <div class="cat-add-row" style="flex-wrap:wrap;gap:10px;">
+              <select id="pmType" style="padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:13.5px;font-family:var(--body);color:var(--ink);background:#fff;min-width:130px;">
+                <option value="bKash">bKash</option>
+                <option value="Nagad">Nagad</option>
+                <option value="Rocket">Rocket</option>
+                <option value="Bank">Bank Transfer</option>
+                <option value="Other">Other</option>
+              </select>
+              <input type="text" id="pmNumber" placeholder="Account number" class="cat-name-input" style="flex:1;min-width:160px;">
+              <input type="text" id="pmLabel" placeholder="Label (e.g. Personal)" class="cat-slug-input" style="min-width:120px;">
+              <button class="btn-add-cat" onclick="addPaymentMethod()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add
+              </button>
+            </div>
+            <p id="pmError" class="cat-error" style="display:none;"></p>
+            <div class="cat-list" id="pmList">
+              <div class="admin-empty">No payment methods yet.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- -- SITE IDENTITY -- -->
+      <div class="adm-section" id="section-site">
+        <div class="adm-page-header">
+          <div>
+            <h1 class="adm-page-title">Site Identity</h1>
+            <p class="adm-page-sub">Your name, contact info, logo — shown across all pages.</p>
+          </div>
+        </div>
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div class="adm-card-head-left">
+              <div class="adm-card-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+              </div>
+              <div>
+                <div class="adm-card-title">Identity</div>
+                <div class="adm-card-sub">Changes apply to navbar, footer, about, and invoice</div>
+              </div>
+            </div>
+          </div>
+          <div class="adm-card-body">
+            <div class="admin-form-grid">
+              <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" id="ss-name" placeholder="Mac GunJon">
+              </div>
+              <div class="form-group">
+                <label>Tagline</label>
+                <input type="text" id="ss-tagline" placeholder="Software developer — CS student at BSPI">
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="ss-email" placeholder="you@email.com">
+              </div>
+              <div class="form-group">
+                <label>Phone</label>
+                <input type="text" id="ss-phone" placeholder="+8801883800356">
+              </div>
+              <div class="form-group">
+                <label>Location</label>
+                <input type="text" id="ss-location" placeholder="Rangamati, Bangladesh">
+              </div>
+              <div class="form-group">
+                <label>Logo <span class="opt">(upload from device or paste URL)</span></label>
+                <input type="file" id="ssLogoFile" accept="image/*" style="margin-bottom:8px;">
+                <input type="url" id="ss-logo" placeholder="https://...">
+              </div>
+              <div class="form-group">
+                <label>Server URL <span class="opt">(navbar "Server" button link)</span></label>
+                <input type="url" id="ss-server-url" placeholder="https://your-server.com">
+              </div>
+            </div>
+            <div class="adm-form-footer">
+              <button class="submit-btn" onclick="saveSiteSettingsForm()" style="max-width:160px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+                Save
+              </button>
+              <p id="ss-save-msg" class="adm-save-msg">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Saved!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- -- HOMEPAGE -- -->
+      <div class="adm-section" id="section-homepage">
+        <div class="adm-page-header">
+          <div>
+            <h1 class="adm-page-title">Homepage</h1>
+            <p class="adm-page-sub">Hero text, services list, and contact form webhook.</p>
+          </div>
+        </div>
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div class="adm-card-head-left">
+              <div class="adm-card-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              </div>
+              <div>
+                <div class="adm-card-title">Hero & Form Config</div>
+                <div class="adm-card-sub">These appear on index</div>
+              </div>
+            </div>
+          </div>
+          <div class="adm-card-body">
+            <div class="admin-form-grid">
+              <div class="form-group" style="grid-column:1/-1;">
+                <label>Hero Title (H1)</label>
+                <input type="text" id="hs-title" placeholder="Tell us what you need automated.">
+              </div>
+              <div class="form-group" style="grid-column:1/-1;">
+                <label>Hero Subtitle</label>
+                <input type="text" id="hs-sub" placeholder="Subtitle text...">
+              </div>
+              <div class="form-group" style="grid-column:1/-1;">
+                <label>Contact Form Webhook URL</label>
+                <input type="url" id="hs-webhook" placeholder="https://...">
+              </div>
+              <div class="form-group" style="grid-column:1/-1;">
+                <label>Services <span class="opt">(one per line)</span></label>
+                <textarea id="hs-services" rows="8" placeholder="n8n Automation / Workflow&#10;Website Development&#10;..."></textarea>
+              </div>
+            </div>
+            <div class="adm-form-footer">
+              <button class="submit-btn" onclick="saveHomeSettingsForm()" style="max-width:160px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+                Save
+              </button>
+              <p id="hs-save-msg" class="adm-save-msg">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Saved!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- -- ABOUT PAGE -- -->
+      <div class="adm-section" id="section-aboutcfg">
+        <div class="adm-page-header">
+          <div>
+            <h1 class="adm-page-title">About Page</h1>
+            <p class="adm-page-sub">Bio, skill cards, and how-I-work steps.</p>
+          </div>
+        </div>
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div class="adm-card-head-left">
+              <div class="adm-card-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <div>
+                <div class="adm-card-title">About Content</div>
+                <div class="adm-card-sub">Skills & process use JSON format</div>
+              </div>
+            </div>
+          </div>
+          <div class="adm-card-body">
+            <div class="admin-form-grid">
+              <div class="form-group" style="grid-column:1/-1;">
+                <label>Bio / Introduction</label>
+                <textarea id="as-bio" rows="4" placeholder="A passionate developer..."></textarea>
+              </div>
+              <div class="form-group" style="grid-column:1/-1;">
+                <label>Skill Cards <span class="opt">(JSON array)</span></label>
+                <div class="adm-json-hint">Each item: <code>{"name": "...", "desc": "..."}</code></div>
+                <textarea id="as-skills" rows="12" style="font-family:monospace;font-size:12px;" placeholder='[{"name":"Automation","desc":"..."}]'></textarea>
+              </div>
+              <div class="form-group" style="grid-column:1/-1;">
+                <label>How I Work Steps <span class="opt">(JSON array)</span></label>
+                <div class="adm-json-hint">Each item: <code>{"num": "01", "title": "...", "desc": "..."}</code></div>
+                <textarea id="as-process" rows="12" style="font-family:monospace;font-size:12px;" placeholder='[{"num":"01","title":"...","desc":"..."}]'></textarea>
+              </div>
+            </div>
+            <div class="adm-form-footer">
+              <button class="submit-btn" onclick="saveAboutSettingsForm()" style="max-width:160px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+                Save
+              </button>
+              <p id="as-save-msg" class="adm-save-msg">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Saved!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- -- INVOICE CONFIG -- -->
+      <div class="adm-section" id="section-invoicecfg">
+        <div class="adm-page-header">
+          <div>
+            <h1 class="adm-page-title">Invoice Config</h1>
+            <p class="adm-page-sub">Webhook URL, services list, and invoice footer text.</p>
+          </div>
+        </div>
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div class="adm-card-head-left">
+              <div class="adm-card-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              </div>
+              <div>
+                <div class="adm-card-title">Invoice Settings</div>
+                <div class="adm-card-sub">Applied to invoice</div>
+              </div>
+            </div>
+          </div>
+          <div class="adm-card-body">
+            <div class="admin-form-grid">
+              <div class="form-group" style="grid-column:1/-1;">
+                <label>Invoice Payment Webhook URL</label>
+                <input type="url" id="ic-webhook" placeholder="https://...">
+              </div>
+              <div class="form-group" style="grid-column:1/-1;">
+                <label>Invoice Footer Text</label>
+                <input type="text" id="ic-footer" placeholder="Thank you for your business!">
+              </div>
+              <div class="form-group" style="grid-column:1/-1;">
+                <label>Invoice Services <span class="opt">(one per line)</span></label>
+                <textarea id="ic-services" rows="8" placeholder="n8n Automation / Workflow&#10;Website Development&#10;..."></textarea>
+              </div>
+            </div>
+            <div class="adm-form-footer">
+              <button class="submit-btn" onclick="saveInvoiceCfgForm()" style="max-width:160px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+                Save
+              </button>
+              <p id="ic-save-msg" class="adm-save-msg">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Saved!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- -- MARKET SETTINGS -- -->
+      <div class="adm-section" id="section-marketcfg">
+        <div class="adm-page-header">
+          <div>
+            <h1 class="adm-page-title">Market Settings</h1>
+            <p class="adm-page-sub">Order webhook, currency, hero content, and marketplace categories.</p>
+          </div>
+        </div>
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div class="adm-card-head-left">
+              <div class="adm-card-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              </div>
+              <div>
+                <div class="adm-card-title">Marketplace Settings</div>
+                <div class="adm-card-sub">Order webhook receives new orders; hero content and categories show on the marketplace</div>
+              </div>
+            </div>
+          </div>
+          <div class="adm-card-body">
+            <div class="admin-form-grid">
+              <div class="form-group" style="grid-column:1/-1;">
+                <label>Order Webhook URL <span class="opt">(n8n — receives buyer info + products on purchase)</span></label>
+                <input type="url" id="mc-order-webhook" placeholder="https://your-n8n.app/webhook/marketplace-order">
+              </div>
+              <div class="form-group" style="grid-column:1/-1;">
+                <label>Hero Breadcrumb / Eyebrow</label>
+                <input type="text" id="mc-hero-breadcrumb" placeholder="Digital Products — Automation Templates">
+              </div>
+              <div class="form-group" style="grid-column:1/-1;">
+                <label>Hero Title</label>
+                <input type="text" id="mc-hero-title" placeholder="Digital Marketplace">
+              </div>
+              <div class="form-group" style="grid-column:1/-1;">
+                <label>Hero Subtitle</label>
+                <input type="text" id="mc-hero-sub" placeholder="Production-ready n8n workflows...">
+              </div>
+              <div class="form-group">
+                <label>Currency Label</label>
+                <input type="text" id="mc-currency-label" placeholder="BDT" maxlength="10">
+              </div>
+              <div class="form-group">
+                <label>USD → Local Rate</label>
+                <input type="number" id="mc-usd-bdt" placeholder="120" min="1" step="0.01">
+              </div>
+              <div class="form-group" style="grid-column:1/-1;">
+                <label>Market Categories <span class="opt">(shown in marketplace sidebar and product form)</span></label>
+                <div class="cat-add-row">
+                  <input type="text" id="mc-cat-name" placeholder="Category name (e.g. Design)" class="cat-name-input" maxlength="32">
+                  <input type="text" id="mc-cat-slug" placeholder="Slug (auto)" class="cat-slug-input" maxlength="24">
+                  <button class="btn-add-cat" onclick="addMarketCat()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Add
+                  </button>
+                </div>
+                <p id="mc-cat-error" class="cat-error" style="display:none;"></p>
+                <div class="cat-list" id="mc-cat-list">
+                  <div class="admin-empty">No categories yet.</div>
+                </div>
+              </div>
+            </div>
+            <div class="adm-form-footer">
+              <button class="submit-btn" onclick="saveMarketCfgForm()" style="max-width:160px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+                Save
+              </button>
+              <p id="mc-save-msg" class="adm-save-msg">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Saved!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- -- SEO -- -->
+      <div class="adm-section" id="section-seo">
+        <div class="adm-page-header">
+          <div>
+            <h1 class="adm-page-title">SEO</h1>
+            <p class="adm-page-sub">Meta title, meta description, and social share (OG) image — applied across the site.</p>
+          </div>
+        </div>
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div class="adm-card-head-left">
+              <div class="adm-card-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              </div>
+              <div>
+                <div class="adm-card-title">Meta Tags</div>
+                <div class="adm-card-sub">Stored in the database as mgj_seo</div>
+              </div>
+            </div>
+          </div>
+          <div class="adm-card-body">
+            <div class="admin-form-grid">
+              <div class="form-group" style="grid-column:1/-1;">
+                <label>Meta Title</label>
+                <input type="text" id="seo-title" maxlength="60" placeholder="Mac GunJon — Software Developer & Automation Specialist">
+                <small class="opt" style="display:block;margin-top:4px;">Recommended: under 60 characters. Also used for the browser tab title.</small>
+              </div>
+              <div class="form-group" style="grid-column:1/-1;">
+                <label>Meta Description</label>
+                <textarea id="seo-desc" rows="3" maxlength="160" placeholder="Software developer and automation specialist…"></textarea>
+                <small class="opt" style="display:block;margin-top:4px;">Recommended: 50–160 characters.</small>
+              </div>
+              <div class="form-group" style="grid-column:1/-1;">
+                <label>OG Image <span class="opt">(upload from device or paste URL)</span></label>
+                <input type="file" id="seoOgFile" accept="image/*" style="margin-bottom:8px;">
+                <input type="url" id="seo-og" placeholder="https://...">
+              </div>
+            </div>
+            <div class="adm-form-footer">
+              <button class="submit-btn" onclick="saveSeoSettingsForm()" style="max-width:160px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+                Save
+              </button>
+              <p id="seo-save-msg" class="adm-save-msg">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Saved!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- -- DATA VIEWER -- -->
+      <div class="adm-section" id="section-data">
+        <div class="adm-page-header">
+          <div>
+            <h1 class="adm-page-title">All Data</h1>
+            <p class="adm-page-sub">View all data from the database (Neon Postgres) as tables.</p>
+          </div>
+          <button class="submit-btn" onclick="refreshDataViewer()" style="max-width:140px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            Refresh
+          </button>
+        </div>
+        <div class="adm-card" id="dataViewerCard">
+          <div class="adm-card-head">
+            <div class="adm-card-head-left">
+              <div class="adm-card-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              </div>
+              <div>
+                <div class="adm-card-title">Database Data</div>
+                <div class="adm-card-sub">All keys with stored data are shown below as tables</div>
+              </div>
+            </div>
+          </div>
+          <div class="adm-card-body" style="padding:0;">
+            <div id="dataViewerContent" class="adm-data-viewer">
+              <div class="admin-empty" style="padding:32px 20px;">Loading data...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- -- SECURITY -- -->
+      <div class="adm-section" id="section-security">
+        <div class="adm-page-header">
+          <div>
+            <h1 class="adm-page-title">Security</h1>
+            <p class="adm-page-sub">Change your admin panel password.</p>
+          </div>
+        </div>
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div class="adm-card-head-left">
+              <div class="adm-card-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <div>
+                <div class="adm-card-title">Change Password</div>
+                <div class="adm-card-sub">Stored locally in your browser</div>
+              </div>
+            </div>
+          </div>
+          <div class="adm-card-body">
+            <div class="admin-form-grid">
+              <div class="form-group">
+                <label>Current Password</label>
+                <input type="password" id="sec-cur" placeholder="Enter current password" autocomplete="current-password">
+              </div>
+              <div class="form-group"></div>
+              <div class="form-group">
+                <label>New Password</label>
+                <input type="password" id="sec-new" placeholder="Min 6 characters" autocomplete="new-password">
+              </div>
+              <div class="form-group">
+                <label>Confirm New Password</label>
+                <input type="password" id="sec-new2" placeholder="Repeat new password" autocomplete="new-password">
+              </div>
+            </div>
+            <p id="sec-error" class="cat-error" style="display:none;margin-bottom:12px;"></p>
+            <div class="adm-form-footer">
+              <button class="submit-btn" onclick="saveNewPassword()" style="max-width:200px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                Update Password
+              </button>
+              <p id="sec-save-msg" class="adm-save-msg">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Password updated!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- -- MARKETPLACE -- -->
+      <div class="adm-section" id="section-marketplace">
+        <div class="adm-page-header">
+          <div>
+            <h1 class="adm-page-title">Marketplace Products</h1>
+            <p class="adm-page-sub">Add and manage digital products sold on your marketplace.</p>
+          </div>
+          <div class="adm-header-stat">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span id="mkHeroCount">0</span> products
+          </div>
+        </div>
+
+        <!-- Add product form -->
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div class="adm-card-head-left">
+              <div class="adm-card-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </div>
+              <div>
+                <div class="adm-card-title" id="mkFormTitle">Add New Product</div>
+                <div class="adm-card-sub">Digital product for sale on marketplace</div>
+              </div>
+            </div>
+            <button class="btn-ghost-sm" id="mkCancelBtn" onclick="mkCancelEdit()" style="display:none;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              Cancel
+            </button>
+          </div>
+          <div class="adm-card-body">
+            <div class="admin-form-grid">
+              <div class="form-group">
+                <label>Title <span class="opt">*</span></label>
+                <input type="text" id="mkTitle" placeholder="e.g. n8n Lead Follow-up Automation">
+              </div>
+              <div class="form-group">
+                <label>Category</label>
+                <select id="mkCategory">
+                  <option value="n8n">n8n Workflows</option>
+                  <option value="automation">Automation</option>
+                  <option value="ai">AI / LLM</option>
+                  <option value="web">Web Templates</option>
+                  <option value="bot">Bot Scripts</option>
+                  <option value="bundle">Bundles</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Price ($) <span class="opt">* set 0 for free</span></label>
+                <input type="number" id="mkPrice" placeholder="5.00" min="0" step="0.01">
+              </div>
+              <div class="form-group">
+                <label>Sale Price ($) <span class="opt">(optional)</span></label>
+                <input type="number" id="mkSalePrice" placeholder="0.00" min="0" step="0.01">
+              </div>
+              <div class="form-group" style="grid-column:1/-1;">
+                <label>Variants <span class="opt">(optional — value + price each; buyer picks one at checkout)</span></label>
+                <div id="mkVariantsList"></div>
+                <button type="button" class="btn-ghost-sm" onclick="mkAddVariantRow()" style="margin-top:8px;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Add Variant
+                </button>
+              </div>
+              <div class="form-group" style="grid-column:1/-1;">
+                <label>Short Description <span class="opt">*</span></label>
+                <input type="text" id="mkShortDesc" placeholder="Brief description shown on product cards">
+              </div>
+              <div class="form-group" style="grid-column:1/-1;">
+                <label>Long Description <span class="opt">(HTML allowed)</span></label>
+                <textarea id="mkLongDesc" rows="5" placeholder="Full product description with features, requirements, etc."></textarea>
+              </div>
+              <div class="form-group" style="grid-column:1/-1;">
+                <label>What's Included <span class="opt">(one per line)</span></label>
+                <textarea id="mkFeatures" rows="4" placeholder="Instant download after purchase&#10;Full source files included&#10;Setup instructions&#10;Free updates"></textarea>
+              </div>
+              <div class="form-group" style="grid-column:1/-1;">
+                <label>How to Install / Use <span class="opt">(step-by-step)</span></label>
+                <textarea id="mkInstallGuide" rows="5" placeholder="1. Download the file&#10;2. Import into n8n&#10;3. Configure credentials&#10;4. Activate the workflow"></textarea>
+              </div>
+              <div class="form-group" style="grid-column:1/-1;">
+                <label>Cover Image <span class="opt">(upload from device or paste URL)</span></label>
+                <input type="file" id="mkImageFile" accept="image/*" style="margin-bottom:8px;">
+                <input type="url" id="mkImage" placeholder="https://i.ibb.co/...">
+              </div>
+              <div class="form-group" style="grid-column:1/-1;">
+                <label>Download File URL <span class="opt">* shown after purchase</span></label>
+                <input type="url" id="mkDownloadUrl" placeholder="https://drive.google.com/...">
+              </div>
+            </div>
+            <div class="adm-form-footer">
+              <button class="submit-btn" id="mkSaveBtn" onclick="mkSaveProduct()" style="max-width:180px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Save Product
+              </button>
+              <p id="mkSaveMsg" class="adm-save-msg">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Saved!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product list -->
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div class="adm-card-head-left">
+              <div class="adm-card-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              </div>
+              <div>
+                <div class="adm-card-title">All Products <span class="count-badge" id="mkProdCount">0</span></div>
+                <div class="adm-card-sub">Click edit to modify</div>
+              </div>
+            </div>
+            <button class="btn-danger-sm" onclick="mkClearAll()" id="mkClearBtn" style="display:none;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+              Delete all
+            </button>
+          </div>
+          <div id="mkProductList" class="admin-proj-list">
+            <div class="admin-empty">No products yet. Add one above.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- -- ORDERS -- -->
+      <div class="adm-section" id="section-orders">
+        <div class="adm-page-header">
+          <div>
+            <h1 class="adm-page-title">Orders</h1>
+            <p class="adm-page-sub">All marketplace orders received via n8n webhook.</p>
+          </div>
+        </div>
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <div class="adm-card-head-left">
+              <div class="adm-card-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+              </div>
+              <div>
+                <div class="adm-card-title">All Orders <span class="count-badge" id="mkOrderCount">0</span></div>
+                <div class="adm-card-sub">Orders sent via n8n webhook to your email</div>
+              </div>
+            </div>
+          </div>
+          <div class="adm-card-body">
+            <div class="adm-stats-row">
+              <div class="adm-stat-card">
+                <div class="adm-stat-label">Total Orders</div>
+                <div class="adm-stat-value" id="mkStatTotal">0</div>
+              </div>
+              <div class="adm-stat-card">
+                <div class="adm-stat-label">Pending</div>
+                <div class="adm-stat-value" id="mkStatPending">0</div>
+              </div>
+              <div class="adm-stat-card">
+                <div class="adm-stat-label">Verified</div>
+                <div class="adm-stat-value" id="mkStatVerified">0</div>
+              </div>
+              <div class="adm-stat-card">
+                <div class="adm-stat-label">Revenue</div>
+                <div class="adm-stat-value" id="mkStatRevenue">$0.00</div>
+              </div>
+            </div>
+            <div class="adm-toolbar">
+              <input type="search" id="mkOrderSearch" placeholder="Search order ID, buyer name, email or TrxID…" oninput="mkOrderSearch()">
+              <select id="mkOrderStatus" onchange="mkOrderFilter()">
+                <option value="all">All statuses</option>
+                <option value="pending">Pending</option>
+                <option value="verified">Verified</option>
+              </select>
+              <button class="btn-ghost-sm" onclick="mkRefreshOrders()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                Refresh
+              </button>
+            </div>
+            <div class="adm-empty-line" id="mkListTotal" style="display:none;"></div>
+            <div id="mkOrderList" class="admin-proj-list">
+              <div class="admin-empty">No orders yet.</div>
+            </div>
+            <button class="rich-btn rich-btn--more" id="mkLoadMoreBtn" onclick="mkOrderLoadMore()" style="display:none;width:100%;margin-top:14px;">Load more</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="js/db-sync.js?v=8"></script>
+  <script src="js/script.js?v=18"></script>
+  <script src="js/market.js?v=23"></script>
+  <script>
+    function switchSection(id, el) {
+      document.querySelectorAll('.adm-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.adm-nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('section-' + id)?.classList.add('active');
+      if (el) el.classList.add('active');
+      syncBadges();
+      if (id === 'site')        loadSiteSettingsForm();
+      if (id === 'homepage')    loadHomeSettingsForm();
+      if (id === 'aboutcfg')    loadAboutSettingsForm();
+      if (id === 'invoicecfg')  loadInvoiceCfgForm();
+      if (id === 'marketcfg')   loadMarketCfgForm();
+      if (id === 'seo')         loadSeoSettingsForm();
+      if (id === 'marketplace') { mkRenderAdminList(); if (typeof populateMkCategorySelect === 'function') populateMkCategorySelect(); }
+      if (id === 'orders')      mkRenderOrders();
+      if (id === 'data')        refreshDataViewer();
+    }
+    function syncBadges() {
+      document.getElementById('sbProjCount').textContent = document.getElementById('heroCount')?.textContent || '0';
+      document.getElementById('sbCatCount').textContent  = document.getElementById('catCount')?.textContent  || '0';
+      const mkCount = mkGetProducts ? mkGetProducts().length : 0;
+      const sbMk = document.getElementById('sbMkCount');
+      if (sbMk) sbMk.textContent = mkCount;
+      let orderCount = 0;
+      if (window.mkOrderState && mkOrderState.all.length) orderCount = mkOrderState.all.length;
+      else { try { orderCount = JSON.parse(localStorage.getItem('mgj_mk_orders') || '[]').length; } catch (e) {} }
+      const sbOrd = document.getElementById('sbOrderCount');
+      if (sbOrd) sbOrd.textContent = orderCount;
+    }
+    /* -- Rich text editor -- */
+    function richCmd(cmd) {
+      document.getElementById('pDescEditor')?.focus();
+      document.execCommand(cmd, false, null);
+      syncDescHtml();
+    }
+    function richFormatBlock(tag) {
+      document.getElementById('pDescEditor')?.focus();
+      document.execCommand('formatBlock', false, tag);
+      syncDescHtml();
+    }
+    function syncDescHtml() {
+      const ed = document.getElementById('pDescEditor');
+      const ta = document.getElementById('pDesc');
+      if (ed && ta) ta.value = ed.innerHTML;
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      const ed = document.getElementById('pDescEditor');
+      if (ed) {
+        ed.addEventListener('input', syncDescHtml);
+        ed.addEventListener('keyup', syncDescHtml);
+        // Set placeholder behavior
+        ed.addEventListener('focus', () => ed.classList.remove('rich-empty'));
+        ed.addEventListener('blur',  () => {
+          ed.classList.toggle('rich-empty', !ed.textContent.trim());
+        });
+        ed.classList.add('rich-empty');
+      }
+      const admSidebar = document.querySelector('.adm-sidebar');
+      const admNavToggle = document.getElementById('admNavToggle');
+      const admNavBackdrop = document.getElementById('admNavBackdrop');
+      function closeAdmNav() {
+        if (admSidebar) admSidebar.classList.remove('adm-nav-open');
+        if (admNavToggle) admNavToggle.setAttribute('aria-expanded', 'false');
+        if (admNavBackdrop) admNavBackdrop.classList.remove('show');
+      }
+      if (admNavToggle && admSidebar) {
+        admNavToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const open = admSidebar.classList.toggle('adm-nav-open');
+          admNavToggle.setAttribute('aria-expanded', String(open));
+          if (admNavBackdrop) admNavBackdrop.classList.toggle('show', open);
+        });
+        admSidebar.querySelectorAll('.adm-nav-btn').forEach((b) => b.addEventListener('click', closeAdmNav));
+      }
+      if (admNavBackdrop) admNavBackdrop.addEventListener('click', closeAdmNav);
+    });
+    // Populate editor when editing a project
+    function populateEditor(html) {
+      const ed = document.getElementById('pDescEditor');
+      if (ed) {
+        ed.innerHTML = html || '';
+        ed.classList.toggle('rich-empty', !html);
+        syncDescHtml();
+      }
+    }
+    function clearEditor() {
+      const ed = document.getElementById('pDescEditor');
+      if (ed) { ed.innerHTML = ''; ed.classList.add('rich-empty'); syncDescHtml(); }
+    }
+
+    /* -- Data Viewer -- */
+    const DV_TABLES = [
+      { key: 'mgj_projects',        table: 'projects' },
+      { key: 'mgj_categories',      table: 'categories' },
+      { key: 'mgj_mk_products',     table: 'products' },
+      { key: 'mgj_payment_methods', table: 'payment_methods' },
+    ];
+    const DV_SETTINGS = ['mgj_site', 'mgj_home', 'mgj_about', 'mgj_invoice_cfg', 'mgj_mk_cfg', 'mgj_seo'];
+
+    const DV_COLS = {
+      projects:        ['id','title','category','tech','url','year','status','description','image','createdAt'],
+      products:        ['id','title','category','price','salePrice','status','downloadUrl','image','shortDesc','longDesc','features','installGuide'],
+      categories:      ['id','kind','slug','label','sortOrder'],
+      payment_methods: ['id','type','number','label','sortOrder']
+    };
+
+    function _dvCell(v) {
+      if (v === null || v === undefined || v === '') return '<span style="color:#b0bac8;">—</span>';
+      if (typeof v === 'object') return '<code style="font-size:11px;">' + _esc(JSON.stringify(v)) + '</code>';
+      const str = String(v);
+      if (/^https?:\/\//i.test(str)) return '<a href="' + _esc(str) + '" target="_blank" rel="noopener" style="color:var(--accent);">' + _esc(str.length > 50 ? str.slice(0,50)+'…' : str) + '</a>';
+      return '<span>' + _esc(str.length > 120 ? str.slice(0,120)+'…' : str) + '</span>';
+    }
+
+    function _dvCols(list) {
+      const union = [], seen = {};
+      (list || []).forEach(o => { if (o && typeof o === 'object') Object.keys(o).forEach(k => { if (!seen[k]) { seen[k] = 1; union.push(k); } }); });
+      return union;
+    }
+
+    async function refreshDataViewer() {
+      const el = document.getElementById('dataViewerContent');
+      if (!el) return;
+      el.innerHTML = '<div class="admin-empty" style="padding:32px 20px;">Loading from database…</div>';
+      let out = '', loaded = 0, skipped = 0;
+
+      async function fetchTable(entry) {
+        try {
+          const res = await fetch((window.DBS ? DBS.api : (location.origin)) + '/api/data?table=' + entry.table, { cache: 'no-store' });
+          const j = await res.json();
+          if (!j.ok) return { err: j.error || 'failed' };
+          return { val: j.rows || [] };
+        } catch (e) { return { err: e.message || String(e) }; }
+      }
+      async function fetchSetting(key) {
+        try {
+          const res = await fetch((window.DBS ? DBS.api : (location.origin)) + '/api/data?table=settings&key=' + encodeURIComponent(key), { cache: 'no-store' });
+          const j = await res.json();
+          if (!j.ok) return { err: j.error || 'failed' };
+          if (j.value === null || j.value === undefined) return { err: 'empty' };
+          return { val: j.value };
+        } catch (e) { return { err: e.message || String(e) }; }
+      }
+      async function fetchOrders() {
+        try {
+          const headers = {};
+          const tok = (window.DBS && DBS.token) ? DBS.token() : '';
+          const pw = (window.DBS && DBS.pw) ? DBS.pw() : '';
+          if (tok) headers['X-Admin-Token'] = tok;
+          else if (pw) headers['X-Admin-Pw'] = pw;
+          const res = await fetch((window.DBS ? DBS.api : (location.origin)) + '/api/orders?limit=100', { cache: 'no-store', headers });
+          const j = await res.json();
+          if (!j.ok) return { err: j.error || 'failed' };
+          return { val: j.orders || [] };
+        } catch (e) { return { err: e.message || String(e) }; }
+      }
+
+      const entries = [
+        ...DV_TABLES.map(t => ({ key: t.key, get: () => fetchTable(t), cols: DV_COLS[t.table] || [] })),
+        ...DV_SETTINGS.map(s => ({ key: s, get: () => fetchSetting(s) })),
+        { key: 'mgj_mk_orders (orders table)', get: fetchOrders, cols: ['order_id','customer_name','customer_phone','customer_email','items','total','status','created_at'] }
+      ];
+
+      for (const entry of entries) {
+        const { val, err } = await entry.get();
+        if (err) { skipped++; continue; }
+        if (val === null || val === undefined || (Array.isArray(val) && !val.length)) { skipped++; continue; }
+        loaded++;
+        const isArr = Array.isArray(val);
+        const count = isArr ? val.length : Object.keys(val).length;
+        let body;
+        if (isArr && val.length) {
+          const pref = entry.cols || [];
+          const union = _dvCols(val);
+          const cols = pref.filter(c => union.includes(c)).concat(union.filter(c => !pref.includes(c)));
+          body = '<table class="dv-table"><thead><tr>' + cols.map(c => '<th>' + _esc(c) + '</th>').join('') + '</tr></thead><tbody>' +
+            val.map(o => o && typeof o === 'object'
+              ? '<tr>' + cols.map(c => '<td>' + _dvCell(o[c]) + '</td>').join('') + '</tr>'
+              : '<tr><td>' + _dvCell(o) + '</td></tr>').join('') + '</tbody></table>';
+        } else {
+          body = '<div class="dv-kv">' + Object.keys(val).map(k => '<div class="k">' + _esc(k) + '</div><div class="v">' + _dvCell(val[k]) + '</div>').join('') + '</div>';
+        }
+        out += '<div class="dv-entry"><div class="dv-entry-header"><span class="dv-entry-key">' + _esc(entry.key) + '</span><span class="dv-entry-size">' + count + ' item' + (count === 1 ? '' : 's') + '</span></div>' + body + '</div>';
+      }
+      if (!out) {
+        el.innerHTML = '<div class="admin-empty" style="padding:32px 20px;">No data in database.</div>';
+      } else {
+        el.innerHTML = out + (skipped ? '<div class="dv-empty-line" style="padding:10px 18px;">' + skipped + ' key' + (skipped === 1 ? '' : 's') + ' empty or skipped</div>' : '');
+      }
+    }
+
+    (function autoLoadDataViewer() { const el = document.getElementById('dataViewerContent'); if (el) refreshDataViewer(); })();
+
+    function syntaxHighlight(json) {
+      return json
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"([^"]+)":/g, '<span class="dv-key">"$1"</span>:')
+        .replace(/"([^"]+)"(?=\s*[,}\]])/g, '<span class="dv-string">"$1"</span>')
+        .replace(/\b(-?\d+\.?\d*)\b/g, '<span class="dv-number">$1</span>')
+        .replace(/\b(true|false)\b/g, '<span class="dv-bool">$1</span>')
+        .replace(/\bnull\b/g, '<span class="dv-null">null</span>');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => setTimeout(syncBadges, 400));
+  </script>
+  <footer class="site-footer" id="footer-root"></footer>
+</body>
+</html>

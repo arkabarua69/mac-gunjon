@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — Mac GunJon Market</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mac GunJon">
+  <meta property="og:url" content="https://macgunjon.vercel.app/checkout">
+  <meta property="og:title" content="Mac GunJon — Software Developer & Automation Specialist">
+  <meta property="og:description" content="Software developer and automation specialist based in Rangamati, Bangladesh. n8n workflows, websites, bots, AI integration, hosting and deployment.">
+  <meta property="og:image" content="https://macgunjon.vercel.app/api/og-image">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mac GunJon — Software Developer & Automation Specialist">
+  <meta name="twitter:description" content="Software developer and automation specialist based in Rangamati, Bangladesh. n8n workflows, websites, bots, AI integration, hosting and deployment.">
+  <meta name="twitter:image" content="https://macgunjon.vercel.app/api/og-image">
+
+  <link rel="icon" type="image/png" href="https://i.ibb.co.com/Q3DKpxYh/mac-gunjon-logo-jpg.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/navbar.css?v=4">
+  <link rel="stylesheet" href="css/market.css?v=9">
+  <style>
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <nav id="navbar-root"></nav>
+
+  <div class="co-wrap">
+    <div class="co-inner" id="coWrap">
+
+      <!-- Left: form -->
+      <div id="coFormWrap">
+        <a href="cart" class="cart-back-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Back to Cart
+        </a>
+        <h1 class="co-title">Checkout</h1>
+
+        <!-- Contact info -->
+        <div class="co-card">
+          <div class="co-card-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Your Details
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="coBuyerName">Full Name <span style="color:#e53e3e">*</span></label>
+              <input type="text" id="coBuyerName" placeholder="Your name">
+            </div>
+            <div class="form-group">
+              <label for="coBuyerEmail">Email <span style="color:#e53e3e">*</span></label>
+              <input type="email" id="coBuyerEmail" placeholder="you@email.com">
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="coBuyerPhone">Phone <span class="opt">(optional)</span></label>
+            <div class="phone-field">
+              <select id="coPhoneCode" class="phone-code-select">
+                <option value="880">+880</option>
+                <option value="1">+1</option>
+                <option value="44">+44</option>
+                <option value="91">+91</option>
+                <option value="86">+86</option>
+                <option value="81">+81</option>
+                <option value="82">+82</option>
+                <option value="49">+49</option>
+                <option value="33">+33</option>
+                <option value="39">+39</option>
+                <option value="34">+34</option>
+                <option value="351">+351</option>
+                <option value="31">+31</option>
+                <option value="32">+32</option>
+                <option value="46">+46</option>
+                <option value="47">+47</option>
+                <option value="45">+45</option>
+                <option value="358">+358</option>
+                <option value="41">+41</option>
+                <option value="43">+43</option>
+                <option value="48">+48</option>
+                <option value="7">+7</option>
+                <option value="380">+380</option>
+                <option value="90">+90</option>
+                <option value="966">+966</option>
+                <option value="971">+971</option>
+                <option value="974">+974</option>
+                <option value="965">+965</option>
+                <option value="973">+973</option>
+                <option value="968">+968</option>
+              </select>
+              <input type="text" id="coBuyerPhone" placeholder="Phone number" style="border:none;flex:1;border-radius:0;">
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment method -->
+        <div class="co-card">
+          <div class="co-card-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            Payment Method
+          </div>
+
+          <div class="co-pay-tabs">
+            <!-- bKash -->
+            <label class="co-pay-tab bkash">
+              <input type="radio" name="coPayMethod" value="bKash">
+              <img src="logo/bKash.png" alt="bKash" class="co-pay-tab-logo" onerror="this.style.display='none'">
+              <span class="co-pay-tab-name" style="color:#e2136e;">bKash</span>
+            </label>
+            <!-- Nagad -->
+            <label class="co-pay-tab nagad">
+              <input type="radio" name="coPayMethod" value="Nagad">
+              <img src="logo/nagad.png" alt="Nagad" class="co-pay-tab-logo" onerror="this.style.display='none'">
+              <span class="co-pay-tab-name" style="color:#f7941d;">Nagad</span>
+            </label>
+            <!-- Rocket -->
+            <label class="co-pay-tab rocket">
+              <input type="radio" name="coPayMethod" value="Rocket">
+              <img src="logo/rocket.png" alt="Rocket" class="co-pay-tab-logo" onerror="this.style.display='none'">
+              <span class="co-pay-tab-name" style="color:#8b2fc9;">Rocket</span>
+            </label>
+          </div>
+
+          <!-- Instructions per method -->
+          <div class="co-pay-instruction" id="co-instr-bKash">
+            <strong style="color:#e2136e;">bKash Send Money</strong><br>
+            Send <strong class="co-pay-amount" id="co-pay-amount">$0.00</strong> to:<br>
+            <span class="co-pay-number" id="co-num-bkash">No number configured</span><br>
+            <small style="color:var(--muted);">Go to bKash app → Send Money → enter number → enter exact amount → submit.</small><br>
+            <span style="font-size:12px;color:#047857;font-weight:600;">Your trust keeps me going — thank you for supporting my work! 🙏</span>
+          </div>
+          <div class="co-pay-instruction" id="co-instr-Nagad">
+            <strong style="color:#f7941d;">Nagad Send Money</strong><br>
+            Send <strong class="co-pay-amount">$0.00</strong> to:<br>
+            <span class="co-pay-number" id="co-num-nagad">No number configured</span><br>
+            <small style="color:var(--muted);">Go to Nagad app → Send Money → enter number → enter exact amount → submit.</small><br>
+            <span style="font-size:12px;color:#047857;font-weight:600;">Your trust keeps me going — thank you for supporting my work! 🙏</span>
+          </div>
+          <div class="co-pay-instruction" id="co-instr-Rocket">
+            <strong style="color:#8b2fc9;">Rocket Send Money</strong><br>
+            Send <strong class="co-pay-amount">$0.00</strong> to:<br>
+            <span class="co-pay-number" id="co-num-rocket">No number configured</span><br>
+            <small style="color:var(--muted);">Go to Rocket app → Send Money → enter number → enter exact amount → submit.</small><br>
+            <span style="font-size:12px;color:#047857;font-weight:600;">Your trust keeps me going — thank you for supporting my work! 🙏</span>
+          </div>
+
+          <div style="margin-top:16px;"></div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="coPayerAccount">Your Account Number <span style="color:#e53e3e">*</span></label>
+              <input type="text" id="coPayerAccount" placeholder="Number you paid from" inputmode="numeric">
+            </div>
+            <div class="form-group">
+              <label for="coTrxId">Transaction ID <span style="color:#e53e3e">*</span></label>
+              <input type="text" id="coTrxId" placeholder="e.g. 8N2A3K9B7C">
+            </div>
+          </div>
+        </div>
+
+        <!-- Error -->
+        <div id="coError" style="display:none;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:10px;padding:12px 16px;font-size:13.5px;margin-bottom:16px;"></div>
+
+      </div>
+
+      <!-- Right: order summary (always visible) -->
+      <div class="co-order-summary">
+        <div class="co-order-title">Order Summary</div>
+        <div id="coOrderItems"></div>
+        <div style="border-top:1px solid var(--line);margin:8px 0;"></div>
+        <div class="co-order-row">
+          <span>Subtotal</span>
+          <span id="coOrderSubtotal">$0.00</span>
+        </div>
+        <div class="co-order-row">
+          <span>Delivery</span>
+          <span style="color:var(--mk-free);font-weight:600;">Instant</span>
+        </div>
+        <div class="co-order-row total">
+          <span>Total</span>
+          <span id="coOrderTotal">$0.00</span>
+        </div>
+        <button class="co-submit-btn" id="coSubmitBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Confirm & Place Order
+        </button>
+        <p style="text-align:center;font-size:11.5px;color:var(--muted);margin-top:12px;line-height:1.6;">
+          🔒 Secure · Your download link will be emailed instantly after verification
+        </p>
+
+        <!-- Success screen (injected by JS) -->
+          <div class="order-success" id="coSuccess">
+            <div class="order-success-circle">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h2>Order Placed!</h2>
+            <p>Your payment is being verified. Download link will be sent to<br><strong class="order-email"></strong></p>
+            <span class="order-ref"></span>
+            <div class="co-dl-wrap" id="coDownloadWrap"></div>
+            <div style="margin-top:20px;">
+              <a href="market" style="display:inline-flex;align-items:center;gap:6px;padding:10px 22px;background:var(--mk-accent);color:#fff;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;">Browse More Products</a>
+            </div>
+          </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="site-footer" id="footer-root"></footer>
+
+</div>
+<script src="js/db-sync.js?v=8"></script>
+  <script src="js/script.js?v=18"></script>
+<script src="js/market.js?v=23"></script>
+</body>
+</html>
